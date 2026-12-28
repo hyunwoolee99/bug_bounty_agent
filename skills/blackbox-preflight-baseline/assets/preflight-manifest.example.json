@@ -1,0 +1,62 @@
+{
+  "target_id": "example-local-web",
+  "review": {
+    "root_agents_read": false,
+    "target_agents_present": true,
+    "target_agents_read": false,
+    "target_security_read": false,
+    "policy_source_ref": "targets/example-local-web/SECURITY.md",
+    "reviewed_current": false
+  },
+  "authorization": {
+    "explicit_written": false,
+    "evidence_ref": "",
+    "confirmed_current": false,
+    "valid_until_utc": null,
+    "allows_low_impact_baseline": false
+  },
+  "scope": {
+    "allowed_origins": ["http://localhost:3000"],
+    "allowed_path_prefixes": ["/"],
+    "excluded_path_prefixes": [],
+    "allowed_methods": ["GET", "HEAD"]
+  },
+  "environment": {
+    "tool_execution_context_verified": false,
+    "loopback_destination_verified": false
+  },
+  "tool": {
+    "name": "Burp MCP",
+    "available": false,
+    "outbound_request_control_verified": false,
+    "automatic_redirects_disabled": false,
+    "automatic_retries_disabled": false,
+    "background_active_requests_disabled": false
+  },
+  "traffic": {
+    "approved_max_requests": 2,
+    "planned_request_count": 1,
+    "approved_max_rps": 1,
+    "approved_max_concurrency": 1
+  },
+  "authentication": {
+    "test_account_owned": false,
+    "authenticated_baseline_approved": false
+  },
+  "privacy": {
+    "synthetic_or_public_data_only": false,
+    "redaction_and_stop_plan_verified": false
+  },
+  "incident": {
+    "unresolved": false
+  },
+  "baseline_requests": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/",
+      "expected_read_only": true,
+      "auth_state": "anonymous",
+      "reason": "Known approved landing page"
+    }
+  ]
+}
